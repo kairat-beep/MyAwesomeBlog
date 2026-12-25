@@ -1,37 +1,23 @@
 {% extends 'base.html' %}
+{% load static wagtailcore_tags %}
 
 {% block assets %}
-    {% load static %}
-    <link rel="stylesheet" type='text/css' href="{% static 'home_intro.css' %}">
-    <script type="text/javascript" src="{% static 'home_intro.js' %}"></script>
-    <script type="text/javascript" src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'landing.css' %}">
 {% endblock %}
 
 {% block content %}
-    <!-- About Section -->
-    <div class="terminal-outer">
-      <div class="terminal">
-        <div class="title-bar">
-          <div class="software-name">
-            <span>tmux </span> </br>
-            <span> /tmp/secret </span>
-          </div>
-          <div class="buttons">
-            <div class="button"></div>
-            <div class="button"></div>
-            <div class="button"></div>
-          </div>
+<div class="landing">
+    <header class="intro">
+        <div>
+            <p class="byline">Kairat Kempirbaev</p>
+            <h1>Software, systems<br>and <em>electronics.</em></h1>
+            <p class="lead-in">I write about everything related to computers.</p>
+ 
         </div>
-        <div class="cli">
-          <div id='prompt1'>
-            <p class="user">kairat@fedora:~$ <span id="prompt1-input" class='command'></span></p>
-            <p id='prompt1-response' class = 'invisible' >Welcome to my blog!</br>I post interesting topics about CS/Mathematics/Electrical Engineering.</br></p>
-          </div>
-          <div id='prompt2' class="invisible" >
-             <p class="user">kairat@fedora:~$ <span id="prompt2-input" class='command'></span></p>
-             <p id='prompt2-response' class = 'invisible'>The answer to the ultimate question of life, the universe, and everything is 42</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </header>
+
+    {% include "blog/feed.html" with section=post_index items=posts %}
+    {% include "blog/feed.html" with section=snippet_index items=snippets %}
+</div>
 {% endblock %}

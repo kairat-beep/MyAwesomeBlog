@@ -1,3 +1,4 @@
+from .snippets_model import SnippetIndexPage, SnippetPage, SnippetTag  # noqa: F401
 # Wagtail
 from django.core.cache import cache
 from django.core.paginator import Paginator
@@ -7,13 +8,17 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
 from wagtail.models import Page
 
-from post.models import PostPage
+from .posts_model import PostPage
+from .snippets_model import SnippetIndexPage, SnippetPage
+ 
+class PostIndexPage(Page): 
 
-
-class BlogPage(Page):
-    """Home Page"""
+    class Meta:
+        verbose_name = "Posts Index Page"
 
     template = "blog/blog.html"
+    subpage_types = ["blog.PostPage"]
+    max_count  = 1
 
     intro = RichTextField(blank=True)
     body = RichTextField(blank=True)
@@ -23,9 +28,6 @@ class BlogPage(Page):
         FieldPanel("body"),
     ]
 
-    class Meta:
-        verbose_name = "Blog Page"
-        verbose_name_plural = "Blog Pages"
 
     def get_context(self, request):
         context = super().get_context(request)

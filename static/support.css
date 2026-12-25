@@ -1,0 +1,35 @@
+/* Shared reading layout for static pages, including Contact and Cookies. */
+body main:not(:has(.landing, .journal)) {
+    --ink: #112a38;
+    --accent: #00675c;
+    display: block;
+    height: auto;
+    background: #fcfdfb;
+    color: var(--ink);
+    box-sizing: border-box;
+    width: min(46rem, 100% - 2.5rem);
+    margin: auto;
+    padding: clamp(2rem, 6vw, 5rem) 0;
+    font: 1.1rem/1.75 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+body main:not(:has(.landing, .journal)) :where(p, label, input, textarea, button, li, a) { font-family: inherit; }
+body main:not(:has(.landing, .journal)) h1 { padding-bottom: 1.3rem; border-bottom: 2px solid var(--ink); }
+body main:not(:has(.landing, .journal)) h2 { margin-top: 2rem; font-size: 1.45rem; }
+body main:not(:has(.landing, .journal)) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=submit]),textarea,select) {
+    display: block; width: 100%; padding: .8rem; border: 1px solid #78928e;
+    background: white; color: var(--ink); border-radius: .3rem;
+}
+body main:not(:has(.landing, .journal)) textarea { min-height: 10rem; }
+body main:not(:has(.landing, .journal)) :is(button[type=submit],input[type=submit]) {
+    background: var(--accent); color: white; border: 0; border-radius: .3rem; padding: .75rem 1.35rem;
+}
+body main:not(:has(.landing, .journal)) :focus-visible { outline: 3px solid #ce5721; outline-offset: 3px; }
+body main:not(:has(.landing, .journal)) .errorlist { color: #a02b1d; }
+
+body main:not(:has(.landing, .journal)) h1 {
+    font: 730 clamp(2rem, 4vw, 3.4rem)/1.12 system-ui, sans-serif;
+    letter-spacing: -.035em;
+}
+body main:not(:has(.landing, .journal)) a { color: var(--accent); text-underline-offset: .2em; }
+body main:not(:has(.landing, .journal)) table { display: block; overflow-x: auto; }

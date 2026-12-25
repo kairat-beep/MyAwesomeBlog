@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load static %}
+{% block assets %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'journal.css' %}">
+{% endblock %}
+{% block content %}
+<div class="journal {% block style %}{% endblock %}">
+    {% block entry %}{% endblock %}
+</div>
+{% endblock %}

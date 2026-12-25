@@ -1,0 +1,17 @@
+{% load wagtailcore_tags %}
+{% if section %}
+<section>
+    <div class="section-head">
+        <h2>{{ section.title }}</h2>
+        <a href="{% pageurl section %}">View all →</a>
+    </div>
+    {% for item in items %}
+    <a class="post-row" href="{% pageurl item %}">
+        {% with stamp=item.date|default:item.first_published_at %}
+        <time datetime="{{ stamp|date:'Y-m-d' }}">{{ stamp|date:"M j, Y" }}</time>
+        {% endwith %}
+        <span>{{ item.title }}</span><span aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+</section>
+{% endif %}

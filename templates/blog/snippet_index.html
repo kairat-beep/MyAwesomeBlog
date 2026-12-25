@@ -1,0 +1,41 @@
+{% extends "blog/layout.html" %}
+{% load wagtailcore_tags %}
+{% block entry %}
+<header>
+    <h1>{{ page.title }}</h1>
+    <nav class="topics" aria-label="Topics">
+        <a href="{{ request.path }}" {% if not request.GET.tag %} aria-current="page" {% endif %}>All snippets</a>
+        {% for topic in topics %}
+        <a href="?tag={{ topic|urlencode }}" {% if request.GET.tag == topic %} aria-current="page" {% endif %}>
+            {{ topic }}
+        </a>
+        {% endfor %}
+    </nav>
+</header>
+{% for item in snippets %}
+<article class="note">
+    <time>{{ item.date|date:"M j, Y" }}</time>
+    <div>
+        <small>{{ item.language }}</small>
+        <h2><a href="{% pageurl item %}">{{ item.title }}</a></h2>
+        {% if item.description %}<p>{{ item.description|truncatewords:36 }}</p>{% endif %}
+        <div class="labels">
+            {% for topic in item.tags.all %}
+            <a href="?tag={{ topic.name|urlencode }}">{{ topic.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</article>
+{% empty %}<p>No snippets published yet.</p>{% endfor %}
+{% if snippets.has_other_pages %}
+<nav class="pager">
+    {% if snippets.has_previous %}<a
+        href="?page={{ snippets.previous_page_number }}{% if request.GET.tag %}&amp;tag={{ request.GET.tag|urlencode }}{% endif %}">Previous</a>
+    {% endif %}
+    {{ snippets.number }} / {{ snippets.paginator.num_pages }}
+    {% if snippets.has_next %}<a
+        href="?page={{ snippets.next_page_number }}{% if request.GET.tag %}&amp;tag={{ request.GET.tag|urlencode }}{% endif %}">Next</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

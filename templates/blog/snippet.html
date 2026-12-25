@@ -1,0 +1,12 @@
+{% extends "blog/layout.html" %}
+{% load wagtailcore_tags %}
+{% block style %}story{% endblock %}
+{% block entry %}
+<header>
+    <a href="{% pageurl page.get_parent %}">← {{ page.get_parent.title }}</a>
+    <h1>{{ page.title }}</h1>
+    <time>{{ page.date|date:"F j, Y" }}</time> {{ page.language }}
+</header>
+{{ page.description|linebreaks }}
+{% for block in page.body %}{% include_block block %}{% endfor %}
+{% endblock %}

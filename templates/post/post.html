@@ -1,19 +1,21 @@
 {% extends "base.html" %}
-
+{% load static wagtailcore_tags %}
+{% block assets %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'journal.css' %}">
+{% endblock %}
 {% block content %}
-
-{% load wagtailcore_tags %}
-{% block body_class %}{% endblock %}
-<div class="container">
-    <div class="jumbotron">
-            <h1 class="display-4">{{ page.title }}</h1>
-            <h4 class="display-8">{{ page.TLTR|richtext }}</h4>
-            <h4 class="display-8">Publication date:{{page.date|date:"H:i M d, Y"}}</h4>
-    </div>
-    <hr class="divider">
-    <div class="container">
+<article class="journal story">
+    <header>
+        <a href="{% pageurl page.get_parent %}">← {{ page.get_parent.title }}</a>
+        <h1>{{ page.title }}</h1>
+        <div class="summary">{{ page.TLTR|richtext }}</div>
+        <time datetime="{{ page.date|date:'Y-m-d' }}">{{ page.date|date:"F j, Y" }}</time>
+        {% if page.last_published_at and page.last_published_at|date:"Y-m-d" != page.date|date:"Y-m-d" %}
+        · Updated <time datetime="{{ page.last_published_at|date:'Y-m-d' }}">{{ page.last_published_at|date:"F j, Y" }}</time>
+        {% endif %}
+    </header>
+    <div class="prose">
         {{ page.body|richtext }}
     </div>
-    <i>Latest Update:{{page.last_published_at|date:"M d, Y"}}</i>
-</div>
+</article>
 {% endblock %}

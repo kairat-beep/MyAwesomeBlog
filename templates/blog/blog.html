@@ -1,51 +1,110 @@
 {% extends 'base.html' %}
-{% load cache %}
+{% load cache static wagtailcore_tags %}
+
+{% block assets %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'journal.css' %}">
+{% endblock %}
+
 {% block content %}
-{% load wagtailcore_tags %}
-{% cache 60 "blogpagination" tag|default:"no-tag" page.number %}
-<div class="container mt-5">
-	<h1 class="display-6 ">Blog Archive </h1>
-	<div> 
-		<button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#tags" aria-expanded="false" aria-controls="All Tags">Topics</button>
-		<div id="tags" class="collapse">
-		    <ul style='list-style-type: none'>
-			{% for tag in tags%}
-			<li style='display: inline' >
-			    <a href='{{request.path}}?tag={{tag}}'><span class='badge badge-primary rounded-pill bg-primary'>{{tag.name}}</span></a>
-			</li>
-			{% endfor %}
-		    </ul>
-		</div>
-		{% if 'tag' in request.get_full_path%}
-			<a class="btn btn-outline-secondary" href="{{ request.path }}">Reset a tag</a>
-		{% endif %}
-	</div>
+{% cache 60 post_index request.path tag page.number %}
+
+<div class="journal">
+
+    <header>
+        <h1>{{ self.title }}</h1>
+
+        {% if self.intro %}
+            {{ self.intro|richtext }}
+        {% endif %}
+ 
+        <nav aria-label="Topics" class="topics">
+
+            <a href="{{ request.path }}"
+               {% if not tag %}aria-current="page"{% endif %}>
+                All posts
+            </a>
+
+            {% for topic in tags %}
+                <a href="?tag={{ topic.name|urlencode }}"
+                   {% if tag == topic.name %}aria-current="page"{% endif %}>
+                    {{ topic.name }}
+                </a>
+            {% endfor %}
+
+        </nav>
+    </header>
+
+    {% if self.body %}
+        {{ self.body|richtext }}
+    {% endif %}
+
+    {% for post in page %}
+
+        <article class="note">
+
+            <time datetime="{{ post.date|date:'Y-m-d' }}">
+                {{ post.date|date:"M j, Y" }}
+            </time>
+
+            <div>
+                <h2>
+                    <a href="{% pageurl post %}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+
+                {% if post.TLTR %}
+                    {{ post.TLTR|richtext }}
+                {% endif %}
+
+                <div class="labels">
+                    {% for topic in post.tags.all %}
+                        <a href="?tag={{ topic.name|urlencode }}">
+                            {{ topic.name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <p>
+            No posts found.
+            <a href="{{ request.path }}">Browse all posts</a>
+        </p>
+
+    {% endfor %}
+
+    {% if page.has_other_pages %}
+
+        <nav aria-label="Page navigation" class="pager">
+
+            {% if page.has_previous %}
+                <a rel="prev"
+                   href="{% querystring page=page.previous_page_number %}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>
+                {{ page.number }} of {{ page.paginator.num_pages }}
+            </span>
+
+            {% if page.has_next %}
+                <a rel="next"
+                   href="{% querystring page=page.next_page_number %}">
+                    Next
+                </a>
+            {% endif %}
+
+        </nav>
+
+    {% endif %}
+
 </div>
-{% for entry in page%}
-<section class='container-md'>
-    <h2><a href="{% pageurl entry %}">{{ entry.title }}</a></h2>
-    {{ entry.TLTR|richtext }}
-    <ul style='list-style-type: none'>
-        {% for tag in entry.tags.all%}
-        <li style='display: inline' >
-            <a href='{{request.path}}?tag={{tag}}'><span class='badge badge-primary rounded-pill bg-primary'>{{tag}}</span></a>
-        </li>
-        {% endfor %}
-    </ul>
-</section>
-{% endfor %}
-<nav aria-label="Page navigation" class="flex">
-	<ul class="pagination">
-	{% if page.has_previous %}
-	    <li class="page-item"><a class="page-link" href="?page={{page.previous_page_number}}{% if tag %}&tag={{tag}}{% endif %}">Previous</a></li>
-	{% endif%}
-	<li class="page-item page-link active disabled">
-			{{page.number}} of {{page.paginator.num_pages}}
-	</li>
-	{% if page.has_next %}
-	    <li class="page-item"><a class="page-link" href="?page={{page.next_page_number}}{% if tag %}&tag={{tag}}{% endif %}">Next</a></li>
-	{% endif%}
-  </ul>
-</nav>
+
 {% endcache %}
 {% endblock %}

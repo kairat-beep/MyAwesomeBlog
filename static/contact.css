@@ -1,0 +1,116 @@
+.contact-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule, #d4e2e3);
+}
+
+.contact-details h2 {
+    margin: 0 0 .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.contact-details p {
+    margin: 0;
+}
+
+.contact-details a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--accent, #00675c);
+    overflow-wrap: anywhere;
+}
+
+.contact-details svg {
+    flex-shrink: 0;
+}
+
+.contact-message {
+    max-width: 42rem;
+    padding: 2rem 0;
+}
+
+.contact-message h2 {
+    margin: 0 0 .75rem;
+    font-size: 1.75rem;
+    letter-spacing: -.025em;
+}
+
+.contact-form {
+    margin: 2rem 0;
+}
+
+.contact-form p {
+    margin: 0 0 1.25rem;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 600;
+}
+
+.contact-form input:not([type="hidden"], [type="checkbox"], [type="radio"]),
+.contact-form textarea,
+.contact-form select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .75rem 1rem;
+    border: 1px solid var(--rule, #d4e2e3);
+    border-radius: .375rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.contact-form textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+.contact-form :is(input, textarea, select):focus {
+    outline: 2px solid var(--accent, #00675c);
+    outline-offset: 2px;
+}
+
+.contact-form button {
+    padding: .75rem 2rem;
+    border: 0;
+    border-radius: .375rem;
+    background: var(--accent, #00675c);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .2s;
+}
+
+.contact-form button:hover {
+    filter: brightness(.85);
+}
+
+.contact-form .errorlist {
+    margin-bottom: .5rem;
+    padding-left: 1.25rem;
+    color: #b42318;
+}
+
+.contact-form .helptext {
+    display: block;
+    margin-top: .35rem;
+    font-size: .875rem;
+}
+
+@media (max-width: 600px) {
+    .contact-details {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+}

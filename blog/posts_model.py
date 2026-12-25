@@ -15,20 +15,32 @@ from wagtail.search import index
 
 class PageTag(TaggedItemBase):
     content_object = ParentalKey(
-        "post.PostPage", on_delete=models.CASCADE, related_name="tagged_items"
+        "blog.PostPage", on_delete=models.CASCADE, related_name="tagged_items"
     )
 
 
 class PostPage(Page):
     """Post Page"""
 
-    template = "post/post.html"
+    class Meta:
+        verbose_name = "Post Page"
+        verbose_name_plural = "Post Pages"
 
+    template = "post/post.html"
+    parent_page_types = ["blog.PostIndexPage"]
+    subpage_types = []
+    
     TLTR = RichTextField(blank=True)
     body = RichTextField(blank=True)
     tags = ClusterTaggableManager(through=PageTag, blank=True)
     date = models.DateTimeField(default=timezone.now, blank=True, db_index=True)
     view_count = models.PositiveBigIntegerField(default=0)
+
+    # Search index configuration
+    search_fields = Page.search_fields + [
+        index.SearchField("body"),
+        index.FilterField("date"),
+    ]
 
     content_panels = Page.content_panels + [
         FieldPanel("TLTR"),
@@ -37,15 +49,6 @@ class PostPage(Page):
         FieldPanel("date"),
     ]
 
-    # Search index configuration
-    search_fields = Page.search_fields + [
-        index.SearchField("body"),
-        index.FilterField("date"),
-    ]
-
-    class Meta:
-        verbose_name = "Post Page"
-        verbose_name_plural = "Post Pages"
 
     def serve(self, request):
         # Increment the visit count
@@ -61,3 +64,13 @@ class PostPage(Page):
         response.render()
         cache.set(cache_key, response.content, 60)
         return response
+
+# Register your models here.
+from django.contrib import admin
+
+class PostAdmin(admin.ModelAdmin):
+    list_display = ["title", "view_count", "TLTR"]
+    verbose_name = "Post Visit" 
+
+
+admin.site.register(PostPage, PostAdmin)

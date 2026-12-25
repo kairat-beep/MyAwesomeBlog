@@ -1,11 +1,24 @@
-{% extends 'base.html' %}
-{% block content %}
-{% if messages %}
+{% extends "blog/layout.html" %}
+{% load static %}
+
+{% block assets %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
+{% endblock %}
+
+{% block entry %}
+<header>
+    <h1>Thank you!</h1>
+</header>
+
+<section class="contact-message">
     {% for message in messages %}
-        <div class="container mt-5">
-            <h3 class="text-center">Thanks for contacting, {{message}}</h1>
-            <p class="text-center mt-5">Looking forward to connecting with you!</p>
-        </div>
+        <h2>Thanks for reaching out, {{ message }}!</h2>
     {% endfor %}
-{% endif %}
+
+    <p>Your message has been received.</p>
+    <p>I look forward to connecting with you!</p>
+
+    <a href="/">← Back to home</a>
+</section>
 {% endblock %}

@@ -34,7 +34,6 @@ urlpatterns = [
     path("admin-blog/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
     path("", base_views.index, name="index"),
-    path("", include(wagtail_urls)),
     path("contact", contact_views.as_view(), name="contact"),
     path("contact/thanks", TV.as_view(template_name="contact/thanks.html"), name="thanks"),
     path("cookies", TV.as_view(template_name="cookies.html")),
@@ -43,3 +42,5 @@ urlpatterns = [
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += [path("silk/", include("silk.urls", namespace="silk"))]
+urlpatterns += [path("", include(wagtail_urls))]
+    

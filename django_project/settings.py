@@ -14,11 +14,15 @@ import os
 from datetime import timedelta
 
 import netifaces
-from decouple import config
+from decouple import Config, RepositoryEnv
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_ROOT = os.path.join(BASE_DIR, "django_project")
+
+ENV_FILE = os.environ.get("DJANGO_ENV_FILE", os.path.join(BASE_DIR, ".env"))
+config = Config(RepositoryEnv(ENV_FILE))
+
 CSRF_TRUSTED_ORIGINS = config("URL_CRSF").split(",")
 
 WAGTAIL_SITE_NAME = "Kairat's blog"

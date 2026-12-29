@@ -78,7 +78,7 @@ INSTALLED_APPS = [
     "wagtail",
     "taggit",
     "modelcluster",
-    "blog", 
+    "blog",
     "axes",
     "contact",
     "django.contrib.sitemaps",

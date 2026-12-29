@@ -29,7 +29,7 @@ class PostPage(Page):
     template = "post/post.html"
     parent_page_types = ["blog.PostIndexPage"]
     subpage_types = []
-    
+
     TLTR = RichTextField(blank=True)
     body = RichTextField(blank=True)
     tags = ClusterTaggableManager(through=PageTag, blank=True)
@@ -70,7 +70,7 @@ from django.contrib import admin
 
 class PostAdmin(admin.ModelAdmin):
     list_display = ["title", "view_count", "TLTR"]
-    verbose_name = "Post Visit" 
+    verbose_name = "Post Visit"
 
 
 admin.site.register(PostPage, PostAdmin)

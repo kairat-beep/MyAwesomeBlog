@@ -38,7 +38,7 @@ class SnippetIndexPage(Page):
         return context
 
     class Meta:
-        verbose_name = "Snippets Index Page" 
+        verbose_name = "Snippets Index Page"
 
 class SnippetPage(Page):
     template = "blog/snippet.html"
@@ -81,4 +81,4 @@ class SnippetPage(Page):
     ]
 
     class Meta:
-        verbose_name = "Snippet Page" 
+        verbose_name = "Snippet Page"

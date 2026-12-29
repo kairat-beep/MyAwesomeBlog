@@ -6,7 +6,7 @@ services:
       - "8000:8000"
     volumes:
       - .:/app
-    command: sh -c "./run_django.sh;python manage.py runserver 0.0.0.0:8000" 
+    command: sh -c "./run_django.sh;python manage.py runserver 0.0.0.0:8000"
     depends_on:
       - db
       - cache
@@ -15,14 +15,14 @@ services:
 
   cache:
     image: redis
-    container_name: cache 
+    container_name: cache
     ports:
       - "6379:6379"
     command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
 
   db:
     image: postgres
-    container_name: db 
+    container_name: db
     ports:
       - "5432:5432"
     env_file:

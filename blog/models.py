@@ -10,8 +10,8 @@ from wagtail.models import Page
 
 from .posts_model import PostPage
 from .snippets_model import SnippetIndexPage, SnippetPage
- 
-class PostIndexPage(Page): 
+
+class PostIndexPage(Page):
 
     class Meta:
         verbose_name = "Posts Index Page"

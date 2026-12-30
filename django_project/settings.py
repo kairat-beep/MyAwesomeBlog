@@ -228,5 +228,9 @@ STATICFILES_DIRS = [
 MESSAGE_STORAGE = "django.contrib.messages.storage.cookie.CookieStorage"
 MEDIA_URL = "/media/"
 STATIC_URL = "/static/"
-STATIC_ROOT = os.path.join(PROJECT_ROOT, "static")
-MEDIA_ROOT = os.path.join(PROJECT_ROOT, "media")
+if DEBUG:
+    STATIC_ROOT = os.path.join(PROJECT_ROOT, "static")
+    MEDIA_ROOT = os.path.join(PROJECT_ROOT, "media")
+else:
+    STATIC_ROOT = "/var/www/html/static/"
+    MEDIA_ROOT = "/var/www/html/media/"

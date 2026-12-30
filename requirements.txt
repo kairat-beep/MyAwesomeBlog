@@ -14,3 +14,4 @@ isort
 flake8
 django-redis
 django-silk
+gevent>=24.10.1
